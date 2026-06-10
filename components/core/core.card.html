@@ -1,0 +1,64 @@
+<!-- @dsCard group="Components" viewport="700x300" name="Core" subtitle="Button · TechLabel · Badge · Stat · BlueprintGrid" -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--color-primary-dark); padding: 26px; position: relative; }
+  #root { position: relative; z-index: 20; display: flex; flex-direction: column; gap: 24px; }
+  .group { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .divider { width: 1px; height: 2rem; background: rgba(255,255,255,0.15); }
+  .seclabel { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-on-dark-footer); margin-bottom: 4px; }
+</style>
+</head>
+<body>
+  <div class="kronos-blueprint" aria-hidden="true"></div>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="../../_ds_bundle.js"></script>
+  <script type="text/babel">
+    const { Button, TechLabel, Badge, Stat } = window.KronosMiningDesignSystem_ae3a79;
+    function Demo() {
+      return (
+        <>
+          <div>
+            <div className="seclabel">Tech label</div>
+            <TechLabel label="Sistema 05 — Contacto" coord="-33.45°S / -70.66°W" />
+          </div>
+          <div>
+            <div className="seclabel">Buttons</div>
+            <div className="group">
+              <Button variant="primary">Agendar visita</Button>
+              <Button variant="outline">Ver proyectos</Button>
+            </div>
+          </div>
+          <div className="group">
+            <div>
+              <div className="seclabel">Badges</div>
+              <div className="group">
+                <Badge tone="outline">ASME B31.3</Badge>
+                <Badge tone="accent" dot>Completado</Badge>
+                <Badge tone="solid">Piping</Badge>
+              </div>
+            </div>
+            <div className="divider"></div>
+            <div>
+              <div className="seclabel">Stats</div>
+              <div className="group">
+                <Stat value="+30.000" label="Spools" />
+                <div className="divider"></div>
+                <Stat value="+70.000 m²" label="Revestidos" />
+              </div>
+            </div>
+          </div>
+        </>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById("root")).render(<Demo />);
+  </script>
+</body>
+</html>

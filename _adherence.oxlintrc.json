@@ -1,0 +1,328 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/cards/**",
+              "components/core/**",
+              "components/forms/**",
+              "ui_kits/kronos-web/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Instrument Sans|Geist Mono))/i]",
+        "message": "Font not provided by the design system. Available: Instrument Sans, Geist Mono."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|dot|children|key|ref|className|style|children)$/]",
+        "message": "<Badge> doesn't accept that prop. Declared props: tone, dot, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:outline|accent|solid|operativo|proceso|precaucion|critico)$/]",
+        "message": "<Badge> tone must be one of 'outline' | 'accent' | 'solid' | 'operativo' | 'proceso' | 'precaucion' | 'critico'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|href|as|arrow|children|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: variant, href, as, arrow, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|outline)$/]",
+        "message": "<Button> variant must be one of 'primary' | 'outline'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='as'] > Literal[value!=/^(?:button|a)$/]",
+        "message": "<Button> as must be one of 'button' | 'a'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute > JSXIdentifier[name!=/^(?:code|title|meta|tags|image|href|children|key|ref|className|style|children)$/]",
+        "message": "<Card> doesn't accept that prop. Declared props: code, title, meta, tags, image, href, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Input'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|id|multiline|hint|key|ref|className|style|children)$/]",
+        "message": "<Input> doesn't accept that prop. Declared props: label, id, multiline, hint."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Stat'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|label|key|ref|className|style|children)$/]",
+        "message": "<Stat> doesn't accept that prop. Declared props: value, label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TechLabel'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|coord|key|ref|className|style|children)$/]",
+        "message": "<TechLabel> doesn't accept that prop. Declared props: label, coord."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Badge": {
+        "replaces": []
+      },
+      "BlueprintGrid": {
+        "replaces": []
+      },
+      "Button": {
+        "replaces": []
+      },
+      "Card": {
+        "replaces": []
+      },
+      "Input": {
+        "replaces": []
+      },
+      "Stat": {
+        "replaces": []
+      },
+      "TechLabel": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--accent-tick",
+      "--border-on-dark",
+      "--border-on-dark-hover",
+      "--border-on-dark-soft",
+      "--border-width",
+      "--color-accent",
+      "--color-accent-dark",
+      "--color-accent-light",
+      "--color-neutral-100",
+      "--color-neutral-200",
+      "--color-neutral-300",
+      "--color-neutral-400",
+      "--color-neutral-50",
+      "--color-neutral-500",
+      "--color-neutral-600",
+      "--color-neutral-700",
+      "--color-neutral-800",
+      "--color-neutral-900",
+      "--color-paper",
+      "--color-primary",
+      "--color-primary-dark",
+      "--color-primary-light",
+      "--content-max",
+      "--dur-base",
+      "--dur-fast",
+      "--dur-glow",
+      "--dur-slow",
+      "--ease-liquid",
+      "--ease-out",
+      "--font-heading",
+      "--font-mono",
+      "--font-sans",
+      "--fw-body",
+      "--fw-button",
+      "--fw-headline",
+      "--fw-label",
+      "--glow-accent",
+      "--header-height",
+      "--lh-body",
+      "--lh-headline",
+      "--lh-sub",
+      "--ls-button",
+      "--ls-footer",
+      "--ls-headline",
+      "--ls-label",
+      "--ls-meta",
+      "--ls-nav",
+      "--radius-lg",
+      "--radius-md",
+      "--radius-none",
+      "--radius-pill",
+      "--radius-sm",
+      "--shadow-card",
+      "--shadow-card-hover",
+      "--site-gutter",
+      "--space-1",
+      "--space-10",
+      "--space-12",
+      "--space-16",
+      "--space-2",
+      "--space-3",
+      "--space-4",
+      "--space-5",
+      "--space-6",
+      "--space-8",
+      "--space-actions-gap",
+      "--space-actions-to-footer",
+      "--space-headline-to-sub",
+      "--space-section-y",
+      "--space-sub-to-actions",
+      "--status-critico",
+      "--status-operativo",
+      "--status-precaucion",
+      "--status-proceso",
+      "--surface-card",
+      "--surface-dark",
+      "--surface-mid",
+      "--surface-paper",
+      "--text-body",
+      "--text-muted",
+      "--text-on-dark",
+      "--text-on-dark-footer",
+      "--text-on-dark-label",
+      "--text-on-dark-meta",
+      "--text-on-dark-sub",
+      "--text-strong",
+      "--type-body",
+      "--type-button",
+      "--type-dot",
+      "--type-footer",
+      "--type-headline",
+      "--type-headline-mobile",
+      "--type-headline-section",
+      "--type-label",
+      "--type-meta",
+      "--type-sub",
+      "--type-tick",
+      "--z-blueprint",
+      "--z-content",
+      "--z-header",
+      "--z-overlay",
+      "--z-shader"
+    ],
+    "tokenKinds": {
+      "--color-primary": "color",
+      "--color-primary-dark": "color",
+      "--color-primary-light": "color",
+      "--color-accent": "color",
+      "--color-accent-dark": "color",
+      "--color-accent-light": "color",
+      "--status-operativo": "color",
+      "--status-proceso": "color",
+      "--status-precaucion": "color",
+      "--status-critico": "color",
+      "--color-paper": "color",
+      "--color-neutral-50": "color",
+      "--color-neutral-100": "color",
+      "--color-neutral-200": "color",
+      "--color-neutral-300": "color",
+      "--color-neutral-400": "color",
+      "--color-neutral-500": "color",
+      "--color-neutral-600": "color",
+      "--color-neutral-700": "color",
+      "--color-neutral-800": "color",
+      "--color-neutral-900": "color",
+      "--text-on-dark": "font",
+      "--text-on-dark-sub": "font",
+      "--text-on-dark-label": "font",
+      "--text-on-dark-meta": "font",
+      "--text-on-dark-footer": "font",
+      "--border-on-dark": "color",
+      "--border-on-dark-soft": "color",
+      "--border-on-dark-hover": "color",
+      "--text-body": "font",
+      "--text-strong": "font",
+      "--text-muted": "font",
+      "--surface-dark": "color",
+      "--surface-mid": "color",
+      "--surface-paper": "color",
+      "--surface-card": "color",
+      "--accent-tick": "color",
+      "--shadow-card": "shadow",
+      "--shadow-card-hover": "shadow",
+      "--glow-accent": "shadow",
+      "--font-sans": "font",
+      "--font-mono": "font",
+      "--font-heading": "font",
+      "--fw-body": "font",
+      "--fw-button": "font",
+      "--fw-headline": "font",
+      "--fw-label": "font",
+      "--type-headline": "font",
+      "--type-headline-mobile": "font",
+      "--type-headline-section": "font",
+      "--type-sub": "font",
+      "--type-body": "font",
+      "--type-button": "font",
+      "--type-label": "font",
+      "--type-meta": "font",
+      "--type-footer": "font",
+      "--type-tick": "font",
+      "--type-dot": "font",
+      "--lh-headline": "font",
+      "--lh-sub": "font",
+      "--lh-body": "font",
+      "--ls-headline": "font",
+      "--ls-button": "font",
+      "--ls-label": "font",
+      "--ls-footer": "font",
+      "--ls-nav": "font",
+      "--ls-meta": "font",
+      "--space-1": "spacing",
+      "--space-2": "spacing",
+      "--space-3": "spacing",
+      "--space-4": "spacing",
+      "--space-5": "spacing",
+      "--space-6": "spacing",
+      "--space-8": "spacing",
+      "--space-10": "spacing",
+      "--space-12": "spacing",
+      "--space-16": "spacing",
+      "--space-section-y": "spacing",
+      "--space-actions-gap": "spacing",
+      "--space-headline-to-sub": "spacing",
+      "--space-sub-to-actions": "spacing",
+      "--space-actions-to-footer": "spacing",
+      "--site-gutter": "spacing",
+      "--content-max": "spacing",
+      "--header-height": "spacing",
+      "--radius-none": "radius",
+      "--radius-sm": "radius",
+      "--radius-md": "radius",
+      "--radius-lg": "radius",
+      "--radius-pill": "radius",
+      "--border-width": "other",
+      "--ease-out": "other",
+      "--ease-liquid": "other",
+      "--dur-fast": "other",
+      "--dur-base": "other",
+      "--dur-slow": "other",
+      "--dur-glow": "other",
+      "--z-shader": "other",
+      "--z-overlay": "other",
+      "--z-blueprint": "other",
+      "--z-content": "other",
+      "--z-header": "other"
+    },
+    "fontFamilies": [
+      "Geist Mono",
+      "Instrument Sans"
+    ]
+  }
+}

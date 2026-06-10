@@ -1,0 +1,24 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Azul corporativo" subtitle="Primary — superficie dominante del sistema" -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--color-paper); }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 18px; }
+  .sw { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-neutral-200); }
+  .chip { height: 84px; }
+  .meta { padding: 10px 12px; background: #fff; }
+  .name { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--text-strong); text-transform: uppercase; }
+  .hex { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="sw"><div class="chip" style="background:var(--color-primary-dark)"></div><div class="meta"><div class="name">primary-dark</div><div class="hex">#052650</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--color-primary)"></div><div class="meta"><div class="name">primary</div><div class="hex">#083A75</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--color-primary-light)"></div><div class="meta"><div class="name">primary-light</div><div class="hex">#0A4C95</div></div></div>
+  </div>
+</body>
+</html>

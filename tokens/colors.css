@@ -1,0 +1,73 @@
+/* ============================================================
+   Kronos Mining — Design Tokens: Colors
+   ------------------------------------------------------------
+   Paleta "2 + 1": azul corporativo dominante + naranjo firmado
+   (regla del < 5% del área visible) + neutrales para fondo claro.
+   No hay dark-mode alterno: el sistema es deliberadamente único.
+   ============================================================ */
+
+:root {
+  /* ----- Primary — Azul corporativo ----- */
+  --color-primary: #083A75;        /* Azul medio. Superficies secundarias, hover sobre claro. */
+  --color-primary-dark: #052650;   /* Negro-azul base. Fondos dominantes de secciones oscuras. */
+  --color-primary-light: #0A4C95;  /* Highlights, mesh gradient superior, gradientes. */
+
+  /* ----- Accent — Naranjo firmado (< 5% del área visible) ----- */
+  --color-accent: #FF5B00;         /* Firma cromática. CTAs primarios, palabras destacadas, tics ◆. */
+  --color-accent-dark: #E64A19;    /* Hover states de botones accent. */
+  --color-accent-light: #FF7A33;   /* Glow pulse, destellos puntuales sobre fondos oscuros. */
+
+  /* ----- Status / badge tones — estados operacionales ----------------
+     Tonos apagados industriales (oklch, misma L≈0.74 / C≈0.12) para chips
+     de estado sobre fondo oscuro. NO son acentos: el naranjo sigue siendo
+     la única firma cromática. Se usan como texto + fondo translúcido 12%
+     + borde 35% (ver componente Badge). Nunca como fondo dominante. */
+  --status-operativo:  oklch(0.74 0.12 150);   /* Verde apagado. Operativo, certificado, OK. */
+  --status-proceso:    oklch(0.72 0.11 235);   /* Azul acero. En proceso, en curso, programado. */
+  --status-precaucion: oklch(0.80 0.12 85);    /* Ámbar. Precaución, pendiente, en revisión. */
+  --status-critico:    oklch(0.65 0.16 27);    /* Rojo ladrillo. Crítico, detenido, fuera de norma. */
+
+  /* ----- Light surface ----- */
+  --color-paper: #F8F9FA;          /* Superficie clara base (blog, artículos, fondos claros). */
+
+  /* ----- Neutrals — Escala para secciones sobre fondo claro ----- */
+  --color-neutral-50:  #F9FAFB;
+  --color-neutral-100: #F3F4F6;
+  --color-neutral-200: #E5E7EB;
+  --color-neutral-300: #D1D5DB;
+  --color-neutral-400: #9CA3AF;
+  --color-neutral-500: #6B7280;
+  --color-neutral-600: #4B5563;
+  --color-neutral-700: #374151;
+  --color-neutral-800: #1F2937;
+  --color-neutral-900: #111827;
+
+  /* ----- Text on dark — opacidades del blanco (no grises nuevos) ----- */
+  --text-on-dark:        #ffffff;              /* Headline, texto primario. */
+  --text-on-dark-sub:    rgba(255,255,255,0.6);   /* Sub / lead. */
+  --text-on-dark-label:  rgba(255,255,255,0.85);  /* Label técnica. */
+  --text-on-dark-meta:   rgba(255,255,255,0.4);   /* Coordenadas, metadata. */
+  --text-on-dark-footer: rgba(255,255,255,0.3);   /* Footer técnico. */
+
+  /* ----- Borders / dividers sobre fondo oscuro ----- */
+  --border-on-dark:       rgba(255,255,255,0.2);  /* Dividers de label técnica. */
+  --border-on-dark-soft:  rgba(255,255,255,0.08); /* Bordes sutiles, cards oscuras. */
+  --border-on-dark-hover: rgba(255,255,255,0.4);  /* Borde de botón outline. */
+
+  /* ----- Text on light ----- */
+  --text-body:   var(--color-neutral-700);  /* Cuerpo en fondo claro. */
+  --text-strong: var(--color-primary-dark); /* Títulos en fondo claro. */
+  --text-muted:  var(--color-neutral-500);  /* Secundario en fondo claro. */
+
+  /* ----- Semantic surface aliases ----- */
+  --surface-dark:      var(--color-primary-dark);  /* Fondo dominante hero/CTA/footer. */
+  --surface-mid:       var(--color-primary);       /* Superficie secundaria oscura. */
+  --surface-paper:     var(--color-paper);         /* Fondo claro de lectura. */
+  --surface-card:      #ffffff;                    /* Card sobre fondo claro. */
+  --accent-tick:       rgba(255,120,0,0.6);        /* Dots ● del footer técnico. */
+
+  /* ----- Shadows — solo para fondos claros ----- */
+  --shadow-card: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+  --shadow-card-hover: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  --glow-accent: 0 0 0 1px rgba(255,91,0,0.0), 0 8px 30px -8px rgba(255,91,0,0.45);
+}

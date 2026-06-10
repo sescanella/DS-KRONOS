@@ -1,0 +1,30 @@
+<!-- @dsCard group="Spacing" viewport="700x150" name="Sombras & glow" subtitle="Sombras solo en fondo claro · glow naranjo en fondo oscuro" -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-sans); display: grid; grid-template-columns: 1fr 1fr; }
+  .pane { padding: 26px; display: flex; gap: 20px; align-items: center; }
+  .light { background: var(--color-paper); }
+  .dark { background: var(--color-primary-dark); }
+  .card { width: 96px; height: 60px; border-radius: var(--radius-md); background: #fff; box-shadow: var(--shadow-card); }
+  .card.hover { box-shadow: var(--shadow-card-hover); }
+  .glow { width: 96px; height: 60px; border-radius: var(--radius-md); background: var(--color-accent); box-shadow: 0 10px 34px -8px rgba(255,91,0,0.7); }
+  .t { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .light .t { color: var(--text-muted); }
+  .dark .t { color: var(--text-on-dark-meta); }
+  .lab { display:flex; flex-direction:column; align-items:center; gap:9px; }
+</style>
+</head>
+<body>
+  <div class="pane light">
+    <div class="lab"><div class="card"></div><div class="t">card</div></div>
+    <div class="lab"><div class="card hover"></div><div class="t">card-hover</div></div>
+  </div>
+  <div class="pane dark">
+    <div class="lab"><div class="glow"></div><div class="t">glow-accent</div></div>
+  </div>
+</body>
+</html>

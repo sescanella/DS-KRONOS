@@ -1,0 +1,46 @@
+<!-- @dsCard group="Components" viewport="700x440" name="Cards" subtitle="Card técnica de proyecto con meta mono + badges" -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--color-primary-dark); padding: 26px; }
+  #root { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 640px; }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="../../_ds_bundle.js"></script>
+  <script type="text/babel">
+    const { Card } = window.KronosMiningDesignSystem_ae3a79;
+    function Demo() {
+      return (
+        <>
+          <Card
+            code="Proyecto N.º 047"
+            title="Spools certificados ASME B31.3"
+            meta="Lampa, RM · Completado 2024"
+            tags={["Piping", "ASME", "Minería"]}
+          >
+            Fabricación e instalación de líneas de proceso para planta concentradora.
+          </Card>
+          <Card
+            code="Proyecto N.º 052"
+            title="Revestimiento anticorrosivo en poliurea"
+            meta="Antofagasta · En ejecución"
+            tags={["Revestimientos", "ACE", "70.000 m²"]}
+          >
+            Protección de estanques y canaletas con tecnología ACE Coatings.
+          </Card>
+        </>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById("root")).render(<Demo />);
+  </script>
+</body>
+</html>

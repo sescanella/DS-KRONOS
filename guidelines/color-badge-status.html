@@ -1,0 +1,57 @@
+<!-- @dsCard group="Colors" viewport="700x230" name="Badges de estado" subtitle="Tonos operacionales apagados — chip translúcido sobre fondo oscuro" -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--color-primary-dark); }
+  .wrap { padding: 20px; }
+  .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .col { display: flex; flex-direction: column; gap: 10px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.5em;
+    font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 0.45em 0.75em; border-radius: var(--radius-sm);
+    line-height: 1; white-space: nowrap; align-self: flex-start;
+  }
+  .badge .dot { font-size: 6px; }
+  .operativo  { color: var(--status-operativo);  background: color-mix(in oklab, var(--status-operativo)  12%, transparent); border: 1px solid color-mix(in oklab, var(--status-operativo)  35%, transparent); }
+  .proceso    { color: var(--status-proceso);    background: color-mix(in oklab, var(--status-proceso)    12%, transparent); border: 1px solid color-mix(in oklab, var(--status-proceso)    35%, transparent); }
+  .precaucion { color: var(--status-precaucion); background: color-mix(in oklab, var(--status-precaucion) 12%, transparent); border: 1px solid color-mix(in oklab, var(--status-precaucion) 35%, transparent); }
+  .critico    { color: var(--status-critico);    background: color-mix(in oklab, var(--status-critico)    12%, transparent); border: 1px solid color-mix(in oklab, var(--status-critico)    35%, transparent); }
+  .name { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: #fff; text-transform: uppercase; }
+  .tok  { font-family: var(--font-mono); font-size: 10px; color: var(--text-on-dark-meta); }
+  .rule { display:flex; align-items:center; gap:8px; margin-top:18px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-on-dark-footer); }
+  .rule b { color: var(--color-accent); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="row">
+      <div class="col">
+        <span class="badge operativo"><span class="dot">●</span>Operativo</span>
+        <div class="name">Operativo</div>
+        <div class="tok">--status-operativo</div>
+      </div>
+      <div class="col">
+        <span class="badge proceso"><span class="dot">●</span>En proceso</span>
+        <div class="name">Proceso</div>
+        <div class="tok">--status-proceso</div>
+      </div>
+      <div class="col">
+        <span class="badge precaucion"><span class="dot">●</span>Precaución</span>
+        <div class="name">Precaución</div>
+        <div class="tok">--status-precaucion</div>
+      </div>
+      <div class="col">
+        <span class="badge critico"><span class="dot">●</span>Crítico</span>
+        <div class="name">Crítico</div>
+        <div class="tok">--status-critico</div>
+      </div>
+    </div>
+    <div class="rule"><span style="color:var(--color-accent)">◆</span> Tonos de estado, <b>no acentos</b> · texto + fondo 12% + borde 35% · el naranjo nunca es estado</div>
+  </div>
+</body>
+</html>

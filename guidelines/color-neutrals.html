@@ -1,0 +1,31 @@
+<!-- @dsCard group="Colors" viewport="700x130" name="Neutrales" subtitle="Escala gris 50–900 para secciones sobre fondo claro" -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: #fff; }
+  .row { display: grid; grid-template-columns: repeat(10, 1fr); padding: 18px; gap: 0; }
+  .cell { text-align: center; }
+  .chip { height: 64px; }
+  .cell:first-child .chip { border-top-left-radius: var(--radius-md); border-bottom-left-radius: var(--radius-md); }
+  .cell:last-child .chip { border-top-right-radius: var(--radius-md); border-bottom-right-radius: var(--radius-md); }
+  .n { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); margin-top: 6px; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="cell"><div class="chip" style="background:var(--color-neutral-50);border:1px solid var(--color-neutral-200)"></div><div class="n">50</div></div>
+    <div class="cell"><div class="chip" style="background:var(--color-neutral-100)"></div><div class="n">100</div></div>
+    <div class="cell"><div class="chip" style="background:var(--color-neutral-200)"></div><div class="n">200</div></div>
+    <div class="cell"><div class="chip" style="background:var(--color-neutral-300)"></div><div class="n">300</div></div>
+    <div class="cell"><div class="chip" style="background:var(--color-neutral-400)"></div><div class="n">400</div></div>
+    <div class="cell"><div class="chip" style="background:var(--color-neutral-500)"></div><div class="n">500</div></div>
+    <div class="cell"><div class="chip" style="background:var(--color-neutral-600)"></div><div class="n">600</div></div>
+    <div class="cell"><div class="chip" style="background:var(--color-neutral-700)"></div><div class="n">700</div></div>
+    <div class="cell"><div class="chip" style="background:var(--color-neutral-800)"></div><div class="n">800</div></div>
+    <div class="cell"><div class="chip" style="background:var(--color-neutral-900)"></div><div class="n">900</div></div>
+  </div>
+</body>
+</html>

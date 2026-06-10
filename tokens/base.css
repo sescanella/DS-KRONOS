@@ -1,0 +1,222 @@
+/* ============================================================
+   Kronos Mining — Base & signature patterns
+   ------------------------------------------------------------
+   Clases globales firmadas del sistema, portadas del componente
+   canónico CTASection.astro:
+     .btn-kronos-primary  — accent + shimmer sweep + glow pulse
+     .btn-kronos-outline  — outline + liquid fill clip-path
+     .kronos-meta*        — label técnica ◆ LABEL ─── coord
+     .kronos-footer       — footer técnico KRONOS · ISO ● EST.
+     .kronos-blueprint    — grid blueprint decorativo
+   Respetan prefers-reduced-motion y focus-visible.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-on-dark);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Surfaces ---------- */
+.kronos-surface-dark  { background: var(--surface-dark);  color: var(--text-on-dark); }
+.kronos-surface-mid   { background: var(--surface-mid);   color: var(--text-on-dark); }
+.kronos-surface-paper { background: var(--surface-paper); color: var(--text-body); }
+
+/* ============================================================
+   LABEL TÉCNICA  ◆ LABEL ─── coord
+   ============================================================ */
+.kronos-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.kronos-meta__tick {
+  color: var(--color-accent);
+  font-size: var(--type-tick);
+  line-height: 1;
+}
+.kronos-meta__label {
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  font-weight: var(--fw-label);
+  letter-spacing: var(--ls-label);
+  color: var(--text-on-dark-label);
+  text-transform: uppercase;
+}
+.kronos-meta__divider {
+  flex: 0 0 60px;
+  height: 1px;
+  background: var(--border-on-dark);
+}
+.kronos-meta__coord {
+  font-family: var(--font-mono);
+  font-size: var(--type-meta);
+  letter-spacing: var(--ls-meta);
+  color: var(--text-on-dark-meta);
+}
+@media (max-width: 767px) {
+  .kronos-meta__divider, .kronos-meta__coord { display: none; }
+}
+
+/* ============================================================
+   FOOTER TÉCNICO
+   ============================================================ */
+.kronos-footer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: var(--type-footer);
+  font-weight: var(--fw-label);
+  letter-spacing: var(--ls-footer);
+  color: var(--text-on-dark-footer);
+  text-transform: uppercase;
+}
+.kronos-footer__dot {
+  color: var(--accent-tick);
+  font-size: var(--type-dot);
+}
+@media (max-width: 767px) {
+  .kronos-footer { font-size: 9px; gap: 0.5rem; }
+}
+
+/* ============================================================
+   HEADLINE OVERSIZED
+   ============================================================ */
+.kronos-headline {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-headline);
+  font-size: var(--type-headline);
+  line-height: var(--lh-headline);
+  letter-spacing: var(--ls-headline);
+  text-transform: uppercase;
+  color: var(--text-on-dark);
+  margin: 0;
+}
+.kronos-headline--accent { color: var(--color-accent); }
+@media (max-width: 767px) {
+  .kronos-headline { font-size: var(--type-headline-mobile); }
+}
+
+.kronos-sub {
+  font-family: var(--font-sans);
+  font-size: var(--type-sub);
+  line-height: var(--lh-sub);
+  color: var(--text-on-dark-sub);
+  max-width: 52ch;
+  margin: 0;
+}
+
+/* ============================================================
+   BOTÓN PRIMARIO — shimmer sweep + glow pulse
+   ============================================================ */
+.btn-kronos-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 1rem 1.75rem;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-weight: var(--fw-button);
+  font-size: var(--type-button);
+  letter-spacing: var(--ls-button);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  animation: kronos-glow-pulse var(--dur-glow) ease-in-out infinite;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.btn-kronos-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%);
+  transform: translateX(-120%);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.btn-kronos-primary__label,
+.btn-kronos-primary__arrow { position: relative; z-index: 2; }
+.btn-kronos-primary__arrow { transition: transform var(--dur-base) var(--ease-out); }
+.btn-kronos-primary:hover { transform: translateY(-2px); }
+.btn-kronos-primary:hover::before { transform: translateX(120%); }
+.btn-kronos-primary:hover .btn-kronos-primary__arrow { transform: translateX(4px); }
+.btn-kronos-primary:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+
+@keyframes kronos-glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,91,0,0.0), 0 8px 24px -10px rgba(255,91,0,0.5); }
+  50%      { box-shadow: 0 0 0 0 rgba(255,91,0,0.28), 0 10px 34px -8px rgba(255,91,0,0.7); }
+}
+
+/* ============================================================
+   BOTÓN OUTLINE — liquid fill clip-path
+   ============================================================ */
+.btn-kronos-outline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 1rem 1.75rem;
+  border: 1px solid var(--border-on-dark-hover);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-weight: var(--fw-button);
+  font-size: var(--type-button);
+  letter-spacing: var(--ls-button);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--dur-base) var(--ease-liquid);
+}
+.btn-kronos-outline__fill {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #ffffff;
+  clip-path: ellipse(120% 0% at 50% 100%);
+  transition: clip-path var(--dur-slow) var(--ease-liquid);
+}
+.btn-kronos-outline__label { position: relative; z-index: 2; }
+.btn-kronos-outline:hover { color: var(--color-primary); }
+.btn-kronos-outline:hover .btn-kronos-outline__fill { clip-path: ellipse(140% 160% at 50% 100%); }
+.btn-kronos-outline:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+/* ============================================================
+   GRID BLUEPRINT decorativo
+   ============================================================ */
+.kronos-blueprint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-kronos-primary,
+  .btn-kronos-primary::before,
+  .btn-kronos-primary__arrow,
+  .btn-kronos-outline__fill {
+    animation: none !important;
+    transition: none !important;
+  }
+}

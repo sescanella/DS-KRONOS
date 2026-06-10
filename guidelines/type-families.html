@@ -1,0 +1,34 @@
+<!-- @dsCard group="Type" viewport="700x200" name="Familias" subtitle="Sistema binario: Instrument Sans + Geist Mono" -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--color-primary-dark); color: #fff; padding: 24px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .fam .role { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 10px; }
+  .fam .name { font-size: 30px; font-weight: 800; letter-spacing: -0.01em; }
+  .fam.mono .name { font-family: var(--font-mono); font-weight: 600; font-size: 26px; letter-spacing: 0; }
+  .fam .aa { font-size: 13px; color: var(--text-on-dark-sub); margin-top: 8px; }
+  .fam.mono .aa { font-family: var(--font-mono); }
+  .use { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; color: var(--text-on-dark-meta); margin-top: 14px; line-height: 1.6; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="fam">
+      <div class="role">Sans · principal</div>
+      <div class="name">Instrument Sans</div>
+      <div class="aa">AaBbCc 0123 — 400 / 700 / 800</div>
+      <div class="use">Headlines oversized · sub · body · botones</div>
+    </div>
+    <div class="fam mono">
+      <div class="role">Mono · técnica</div>
+      <div class="name">Geist Mono</div>
+      <div class="aa">AaBbCc 0123 — 400 / 600</div>
+      <div class="use">Labels técnicas · coordenadas · footer · metadata</div>
+    </div>
+  </div>
+</body>
+</html>

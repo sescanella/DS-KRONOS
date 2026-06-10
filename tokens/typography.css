@@ -1,0 +1,49 @@
+/* ============================================================
+   Kronos Mining — Design Tokens: Typography
+   ------------------------------------------------------------
+   Sistema binario:
+     - Instrument Sans  → headlines oversized, sub, body, botones
+     - Geist Mono       → labels técnicas, coordenadas, metadata, footer
+   Jamás una tercera familia. Jamás serif. Jamás Geist Mono en headlines.
+   Escala extraída del componente canónico CTASection.
+   ============================================================ */
+
+:root {
+  /* ----- Font families ----- */
+  --font-sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  /* Alias legacy (histórico). Semánticamente es la mono, NO headlines. */
+  --font-heading: var(--font-mono);
+
+  /* ----- Weights permitidos ----- */
+  --fw-body: 400;        /* @kind font */ /* sub, body, metadata */
+  --fw-button: 700;      /* @kind font */ /* botones */
+  --fw-headline: 800;    /* @kind font */ /* headlines oversized — firma del sistema */
+  --fw-label: 600;       /* @kind font */ /* labels técnicas y footer (Geist Mono) */
+
+  /* ----- Type scale (clamp fluido) ----- */
+  --type-headline: clamp(3rem, 10vw, 8rem);        /* hero/CTA desktop */
+  --type-headline-mobile: clamp(2.5rem, 13vw, 4rem);
+  --type-headline-section: clamp(2rem, 5vw, 3.5rem); /* secciones internas */
+  --type-sub: clamp(1rem, 1.15vw, 1.25rem);        /* sub / lead */
+  --type-body: 1rem;                               /* cuerpo de lectura */
+  --type-button: 0.875rem;                         /* texto de botones */
+  --type-label: 11px;                              /* label técnica (FIJO) */
+  --type-meta: 11px;                               /* coordenadas/metadata (FIJO) */
+  --type-footer: 10px;                             /* footer técnico (FIJO) */
+  --type-tick: 10px;                               /* ◆ tick */
+  --type-dot: 6px;                                 /* ● separador footer */
+
+  /* ----- Line heights ----- */
+  --lh-headline: 0.95;  /* @kind font */
+  --lh-sub: 1.6;        /* @kind font */
+  --lh-body: 1.65;      /* @kind font */
+
+  /* ----- Letter-spacing ----- */
+  --ls-headline: -0.02em;   /* @kind font */ /* sans uppercase oversized */
+  --ls-button: 0.15em;      /* @kind font */ /* sans uppercase botones */
+  --ls-label: 0.3em;        /* @kind font */ /* mono uppercase labels técnicas */
+  --ls-footer: 0.25em;      /* @kind font */ /* mono uppercase footer */
+  --ls-nav: 0.12em;         /* @kind font */ /* sans uppercase navegación */
+  --ls-meta: 0.08em;        /* @kind font */ /* mono metadata (desambigua 0/O, 1/l) */
+}
